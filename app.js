@@ -302,7 +302,6 @@
 
   P.tour = function () {
     return top() + head(['관광', 'Sightseeing', '観光', '观光'], ['왕십리에서 가기 좋은 곳 14곳', '14 places that are easy from Wangsimni', '往十里から行きやすい14か所', '从往十里出发方便到达的14个地方']) +
-      '<figure><img src="images/extra_08.jpeg" alt=""><figcaption>' + L(['서울의 봄 (호스트 사진)', 'Spring in Seoul (host photo)', 'ソウルの春（ホスト撮影）', '首尔之春（房东照片）']) + '</figcaption></figure>' +
       D.tour.map(tourCard).join('') +
       '<p class="note">' + L(['이동 시간은 왕십리역 기준 노선·정거장 수로 계산한 대략값이에요(숙소→역 도보 7분 포함). 출발 전에 지도 앱에서 확인해 주세요. 장소 정보: 카카오맵, 2026-12-12 확인.', 'Travel times are estimates from Wangsimni Station by line and number of stops (incl. 7-min walk to the station). Please check a map app before you go. Place data: Kakao Map, checked 2026-12-12.', '所要時間は往十里駅からの路線・駅数による目安です（宿→駅の徒歩7分を含む）。出発前に地図アプリでご確認ください。情報：カカオマップ（2026-12-12確認）。', '交通时间根据往十里站出发的线路和站数估算（含住宿到车站步行7分钟），出发前请在地图App确认。地点信息：Kakao地图，2026-12-12确认。']) + '</p>' + footer();
   };

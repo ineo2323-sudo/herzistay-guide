@@ -257,14 +257,14 @@ window.HZ = {
 
   /* 관광 — 이동시간은 노선·정거장 수 기준 추정 (출발 전 지도 앱 확인) */
   tour: [
-    { id: 'gopchang', kakao: '26573396', lat: 37.56504197, lon: 127.03634689, photo: 'images/places/gopchang.jpg',
-      nameKo: '왕십리곱창거리', name: ['왕십리 곱창거리', 'Wangsimni Gopchang Street', '往十里ホルモン通り', '往十里烤肠街'],
-      route: ['도보 약 14분 (왕십리역 2번 출구 근처)', 'About 14 min on foot (near Wangsimni Stn. Exit 2)', '徒歩約14分（往十里駅2番出口付近）', '步行约14分钟（往十里站2号出口附近）'],
-      desc: ['왕십리의 명물. 저녁에 곱창에 소주 한잔.', 'Wangsimni’s signature: grilled gopchang in the evening.', '往十里の名物。夜はホルモンと焼酎で。', '往十里名吃，晚上来份烤肠配烧酒。'] },
     { id: 'seoulforest', kakao: '11331488', lat: 37.54432223, lon: 127.03761776, photo: 'images/places/seoulforest.jpg',
       nameKo: '서울숲', name: ['서울숲', 'Seoul Forest', 'ソウルの森', '首尔林'],
       route: ['약 20분 · 왕십리역 수인분당선 → 서울숲역(1정거장) 4번 출구, 도보 12분', '~20 min · Suin-Bundang Line, Wangsimni → Seoul Forest (1 stop), Exit 4, 12-min walk', '約20分・水仁盆唐線 往十里→ソウルの森（1駅）4番出口、徒歩12分', '约20分钟 · 水仁盆唐线 往十里→首尔林（1站）4号出口，步行12分钟'],
       desc: ['산책과 피크닉. 성수동과 이어져 있어요.', 'Walks and picnics; next to Seongsu.', '散歩やピクニックに。聖水洞とつながっています。', '散步、野餐，紧邻圣水洞。'] },
+    { id: 'gopchang', kakao: '26573396', lat: 37.56504197, lon: 127.03634689, photo: 'images/places/gopchang.jpg',
+      nameKo: '왕십리곱창거리', name: ['왕십리 곱창거리', 'Wangsimni Gopchang Street', '往十里ホルモン通り', '往十里烤肠街'],
+      route: ['도보 약 14분 (왕십리역 2번 출구 근처)', 'About 14 min on foot (near Wangsimni Stn. Exit 2)', '徒歩約14分（往十里駅2番出口付近）', '步行约14分钟（往十里站2号出口附近）'],
+      desc: ['왕십리의 명물. 저녁에 곱창에 소주 한잔.', 'Wangsimni’s signature: grilled gopchang in the evening.', '往十里の名物。夜はホルモンと焼酎で。', '往十里名吃，晚上来份烤肠配烧酒。'] },
     { id: 'seongsu', kakao: '1913815654', lat: 37.54243257, lon: 127.05639353, photo: 'images/places/seongsu.jpg',
       nameKo: '성수동카페거리', name: ['성수동 카페거리', 'Seongsu-dong Café Street', '聖水洞カフェ通り', '圣水洞咖啡街'],
       route: ['약 20분 · 2호선 왕십리 → 성수(3정거장) 3번 출구, 도보 4분', '~20 min · Line 2, Wangsimni → Seongsu (3 stops), Exit 3, 4-min walk', '約20分・2号線 往十里→聖水（3駅）3番出口、徒歩4分', '约20分钟 · 2号线 往十里→圣水（3站）3号出口，步行4分钟'],
