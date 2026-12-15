@@ -70,14 +70,14 @@
       '<h1>' + L(['허지스테이', 'HerziStay', 'HerziStay（ホジステイ）', 'HerziStay 民宿']) + '</h1>' +
       '<div class="lead">' + L(['왕십리역 도보 6분,\n방 2개 숙소 전체.', '6 min from Wangsimni Station.\nA 2-bedroom home, all yours.', '往十里駅から徒歩6分、\n2ベッドルームを貸切で。', '距往十里站步行6分钟，\n两居室整套独享。']) + '</div>' +
       '<div class="now" id="now"></div></div>' +
-      (seasonOn() ? '<a class="feature" href="#tour"><span class="chip">❄ ' + L(['12월 한정', 'December only', '12月限定', '12月限定']) + '</span>' +
+      (seasonOn() ? '<a class="feature has-ph" href="#tour">' + featPh(D.seasonal.homePhoto, D.seasonal.homeCredit) + '<span class="fin"><span class="chip">❄ ' + L(['12월 한정', 'December only', '12月限定', '12月限定']) + '</span>' +
         '<h3>' + L(['크리스마스 마켓 · 빛축제 · 스케이트장', 'Christmas markets, light shows & ice rink', 'クリスマスマーケット・光の祭り・スケート', '圣诞市集 · 灯光节 · 滑冰场']) + '</h3>' +
         '<p>' + L(['지금 서울에서 열리는 겨울 행사 ' + D.seasonal.items.length + '곳과 가는 법.', D.seasonal.items.length + ' winter events on in Seoul now, with directions.', '今ソウルで開催中の冬のイベント' + D.seasonal.items.length + 'か所と行き方。', '首尔正在举办的' + D.seasonal.items.length + '个冬季活动及交通方式。']) + '</p>' +
-        '<span class="go">' + L(['12월 추천 보기 →', 'See December picks →', '12月のおすすめ →', '查看12月推荐 →']) + '</span></a>' : '') +
-      '<a class="feature" href="#tour"><span class="chip">' + L(['왕십리에서 가까운 곳', 'Close to Wangsimni', '往十里から近い', '往十里附近']) + '</span>' +
+        '<span class="go">' + L(['12월 추천 보기 →', 'See December picks →', '12月のおすすめ →', '查看12月推荐 →']) + '</span></span></a>' : '') +
+      '<a class="feature has-ph" href="#tour">' + featPh(D.tourHomePhoto, D.tourHomeCredit) + '<span class="fin"><span class="chip">' + L(['왕십리에서 가까운 곳', 'Close to Wangsimni', '往十里から近い', '往十里附近']) + '</span>' +
       '<h3>' + L(['성수 · 서울숲 · DDP는 20분', 'Seongsu, Seoul Forest & DDP in 20 min', '聖水・ソウルの森・DDPまで20分', '圣水、首尔林、DDP 只需20分钟']) + '</h3>' +
       '<p>' + L(['곱창거리는 걸어서, 명동·경복궁·롯데월드는 지하철로. 관광지 14곳의 가는 법을 모았어요.', 'Gopchang Street on foot; Myeongdong, Gyeongbokgung and Lotte World by subway. 14 places with directions.', 'ホルモン通りは徒歩で、明洞・景福宮・ロッテワールドは地下鉄で。14か所の行き方をまとめました。', '烤肠街步行可达，明洞、景福宫、乐天世界乘地铁即到。整理了14个景点的交通方式。']) + '</p>' +
-      '<span class="go">' + L(['관광 보기 →', 'See places →', '観光を見る →', '查看景点 →']) + '</span></a>' +
+      '<span class="go">' + L(['관광 보기 →', 'See places →', '観光を見る →', '查看景点 →']) + '</span></span></a>' +
       '<h2>' + L(['지금 어떤 상황이세요?', 'Where are you now?', '今どんな状況ですか？', '您现在是什么情况？']) + '</h2>' +
       '<div class="situ">' +
       situ('#arrive', I.door, ['체크인 전', 'Before check-in', 'チェックイン前', '入住前'], ['찾아오는 길 · 공항버스 · 셀프 체크인', 'Directions · airport bus · self check-in', '行き方・空港バス・セルフチェックイン', '路线 · 机场巴士 · 自助入住']) +
@@ -348,6 +348,8 @@
   P.credits = function () {
     return top() + head(['사진 출처', 'Photo credits', '写真クレジット', '图片来源'], ['', '', '', '']) +
       '<div class="card"><p>' + L(['숙소 사진과 일부 관광 사진(청계천, 경복궁, 북촌, N서울타워, 꽃밭), 공항버스·올리브영 사진은 호스트가 에어비앤비 리스팅에 올린 사진이에요.', 'Photos of the stay and some sightseeing photos (Cheonggyecheon, Gyeongbokgung, Bukchon, N Seoul Tower, flowers), plus the airport bus and Olive Young, are from the host’s Airbnb listing.', '宿の写真と一部の観光写真（清渓川、景福宮、北村、Nソウルタワー、花畑）、空港バス・オリーブヤングはホストのAirbnbリスティング掲載写真です。', '房屋照片及部分景点照片（清溪川、景福宫、北村、N首尔塔、花海）以及机场巴士、Olive Young照片来自房东的Airbnb房源。']) + '</p><p>' + L(['맛집·카페·생활시설 카드에 「예시 사진」이라고 적힌 사진은 음식·업종을 보여 주는 참고 사진이고, 그 가게의 실제 사진은 아니에요.', 'Photos marked “Sample photo” on restaurant, café and shop cards illustrate the type of food or store — they are not photos of that actual place.', '「イメージ写真」と表示された写真は料理・業種のイメージで、そのお店の実際の写真ではありません。', '标有“示意图”的照片仅用于展示菜品或店铺类型，并非该店的实拍照片。']) + '</p></div>' +
+      '<h2>' + L(['12월 추천 · 홈 카드 사진', 'December picks & home cards', '12月のおすすめ・ホームカード', '12月推荐 · 首页卡片']) + '</h2>' + (D.seasonCredits || []).map(function (c) { return '<a class="result" target="_blank" rel="noopener" href="' + c[3] + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + ' · ' + esc(c[2]) + '</span></a>'; }).join('') +
+      '<p class="note">' + L(['위키미디어 커먼즈 사진이에요. 화면에 맞게 자르고 크기만 줄였어요. 광화문 사진은 서울관광재단 공공누리 제1유형, 신세계 사진은 퍼블릭 도메인이에요. 행사 사진은 예전 해 모습이라 올해와 다를 수 있어요.', 'From Wikimedia Commons, cropped and resized only. Gwanghwamun photo: Seoul Tourism Organization, KOGL Type 1; Shinsegae photo: public domain. Event photos are from past years.', 'ウィキメディア・コモンズの写真です（トリミング・縮小のみ）。光化門はソウル観光財団（公共ヌリ第1類型）、新世界はパブリックドメイン。行事の写真は過去の年のものです。', '图片来自维基共享资源，仅裁剪和缩小。光化门照片：首尔观光财团（公共Nuri第1类型）；新世界照片：公有领域。活动照片为往年拍摄。']) + '</p>' +
       '<h2>Wikimedia Commons</h2>' + D.credits.map(function (c) { return '<a class="result" target="_blank" rel="noopener" href="' + c[3] + '"><b>' + esc(c[0]) + '</b><span>' + esc(c[1]) + ' · ' + esc(c[2]) + '</span></a>'; }).join('') +
       '<p class="note">' + L(['각 사진은 원 저작자와 라이선스(CC BY / CC BY-SA / CC0)에 따라 사용했어요. 링크를 누르면 원본 페이지가 열려요. 사진 크기만 줄였어요.', 'Each photo is used under its author’s licence (CC BY / CC BY-SA / CC0); tap to open the source page. Images were only resized.', '各写真は作者のライセンス（CC BY / CC BY-SA / CC0）に従って使用しています。サイズのみ変更。', '各图片均按原作者许可（CC BY / CC BY-SA / CC0）使用，仅调整了尺寸。']) + '</p>' + footer();
   };
@@ -411,9 +413,10 @@
     tree: '<path d="M12 2l4 6h-2l4 6h-3l3 5H6l3-5H6l4-6H8zM12 19v3"/>',
     bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0M12 3v2"/>'
   };
+  function featPh(src, cr) { return src ? '<span class="fph"><img src="' + src + '" alt=""><span class="cr">' + L(['사진', 'Photo', '写真', '图片']) + ': ' + esc(cr) + '</span></span>' : ''; }
   function seasonOn() { var z = D.seasonal; return !!(z && z.items && z.items.length && (!z.showUntil || new Date().toISOString().slice(0, 10) <= z.showUntil)); }
   function seasonCard(p) {
-    return '<div class="place season"><div class="in"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">' + (SI[p.icon] || SI.spark) + '</svg></span><div>' +
+    return '<div class="place season">' + (p.photo ? '<div class="ph"><img loading="lazy" src="' + p.photo + '" alt="' + esc(L(p.name)) + '"><span class="cr">' + L(['사진', 'Photo', '写真', '图片']) + ': ' + esc(p.credit) + '</span></div>' : '') + '<div class="in"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">' + (SI[p.icon] || SI.spark) + '</svg></span><div>' +
       '<h3>' + esc(L(p.name)) + '</h3>' + (lang !== 'ko' ? '<div class="meta">' + esc(p.nameKo) + '</div>' : '') + '</div></div>' +
       '<p>' + L(p.desc) + '</p>' +
       '<div class="row"><span>' + L(['언제', 'When', '期間', '时间']) + '</span><span>' + L(p.when) + '</span></div>' +
