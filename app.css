@@ -199,3 +199,13 @@ html { scrollbar-width: none; }
 
 /* HZ-THEME-SAND (대표 선택 2번 샌드 베이지) */
 .feature, .feature * { color: #3E2F22; }
+
+/* 시즌 추천 (12월) — seasonal 구역 */
+.seasonal { background: var(--soft); border-radius: 20px; padding: 16px 14px 6px; margin: 8px 0 22px; border: 1px solid var(--line); }
+.seasonal h2 { margin: 10px 0 2px; }
+.seasonal .sub { margin: 0 0 6px; }
+.place.season .shead { display: flex; gap: 12px; align-items: center; margin-bottom: 6px; }
+.place.season .shead h3 { margin: 0; }
+.place.season .sic { width: 44px; height: 44px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.place.season .sic svg { width: 24px; height: 24px; }
+.place.season .src { display: inline-block; margin-top: 10px; font-size: 13px; color: var(--accent-text); font-weight: 700; }

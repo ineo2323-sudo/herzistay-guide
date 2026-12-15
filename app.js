@@ -70,6 +70,10 @@
       '<h1>' + L(['허지스테이', 'HerziStay', 'HerziStay（ホジステイ）', 'HerziStay 民宿']) + '</h1>' +
       '<div class="lead">' + L(['왕십리역 도보 6분,\n방 2개 숙소 전체.', '6 min from Wangsimni Station.\nA 2-bedroom home, all yours.', '往十里駅から徒歩6分、\n2ベッドルームを貸切で。', '距往十里站步行6分钟，\n两居室整套独享。']) + '</div>' +
       '<div class="now" id="now"></div></div>' +
+      (seasonOn() ? '<a class="feature" href="#tour"><span class="chip">❄ ' + L(['12월 한정', 'December only', '12月限定', '12月限定']) + '</span>' +
+        '<h3>' + L(['크리스마스 마켓 · 빛축제 · 스케이트장', 'Christmas markets, light shows & ice rink', 'クリスマスマーケット・光の祭り・スケート', '圣诞市集 · 灯光节 · 滑冰场']) + '</h3>' +
+        '<p>' + L(['지금 서울에서 열리는 겨울 행사 ' + D.seasonal.items.length + '곳과 가는 법.', D.seasonal.items.length + ' winter events on in Seoul now, with directions.', '今ソウルで開催中の冬のイベント' + D.seasonal.items.length + 'か所と行き方。', '首尔正在举办的' + D.seasonal.items.length + '个冬季活动及交通方式。']) + '</p>' +
+        '<span class="go">' + L(['12월 추천 보기 →', 'See December picks →', '12月のおすすめ →', '查看12月推荐 →']) + '</span></a>' : '') +
       '<a class="feature" href="#tour"><span class="chip">' + L(['왕십리에서 가까운 곳', 'Close to Wangsimni', '往十里から近い', '往十里附近']) + '</span>' +
       '<h3>' + L(['성수 · 서울숲 · DDP는 20분', 'Seongsu, Seoul Forest & DDP in 20 min', '聖水・ソウルの森・DDPまで20分', '圣水、首尔林、DDP 只需20分钟']) + '</h3>' +
       '<p>' + L(['곱창거리는 걸어서, 명동·경복궁·롯데월드는 지하철로. 관광지 14곳의 가는 법을 모았어요.', 'Gopchang Street on foot; Myeongdong, Gyeongbokgung and Lotte World by subway. 14 places with directions.', 'ホルモン通りは徒歩で、明洞・景福宮・ロッテワールドは地下鉄で。14か所の行き方をまとめました。', '烤肠街步行可达，明洞、景福宫、乐天世界乘地铁即到。整理了14个景点的交通方式。']) + '</p>' +
@@ -302,6 +306,8 @@
 
   P.tour = function () {
     return top() + head(['관광', 'Sightseeing', '観光', '观光'], ['왕십리에서 가기 좋은 곳 14곳', '14 places that are easy from Wangsimni', '往十里から行きやすい14か所', '从往十里出发方便到达的14个地方']) +
+      seasonalBlock() +
+      (seasonOn() ? '<h2>' + L(['언제 가도 좋은 곳', 'Year-round favourites', 'いつでもおすすめ', '四季皆宜']) + '</h2>' : '') +
       D.tour.map(tourCard).join('') +
       '<p class="note">' + L(['이동 시간은 왕십리역 기준 노선·정거장 수로 계산한 대략값이에요(숙소→역 도보 7분 포함). 출발 전에 지도 앱에서 확인해 주세요. 장소 정보: 카카오맵, 2026-12-12 확인.', 'Travel times are estimates from Wangsimni Station by line and number of stops (incl. 7-min walk to the station). Please check a map app before you go. Place data: Kakao Map, checked 2026-12-12.', '所要時間は往十里駅からの路線・駅数による目安です（宿→駅の徒歩7分を含む）。出発前に地図アプリでご確認ください。情報：カカオマップ（2026-12-12確認）。', '交通时间根据往十里站出发的线路和站数估算（含住宿到车站步行7分钟），出发前请在地图App确认。地点信息：Kakao地图，2026-12-12确认。']) + '</p>' + footer();
   };
@@ -395,6 +401,33 @@
       '<p>' + L(p.desc) + '</p><div class="row"><span>' + L(['가는 법', 'Route', '行き方', '路线']) + '</span><span>' + L(p.route) + '</span></div>' +
       '<div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="' + naverUrl(p.nameKo) + '">' + U('naver') + '</a><a class="btn sm ghost" target="_blank" rel="noopener" href="' + googleUrl(p) + '">' + U('google') + '</a></div></div></div>';
   }
+  /* 시즌 추천 (data.js seasonal) — showUntil 지나면 자동 숨김 */
+  var SI = {
+    gift: '<path d="M4 11h16v9H4zM3 7h18v4H3zM12 7v13M12 7c-2-4-6-3-5 0M12 7c2-4 6-3 5 0"/>',
+    lantern: '<path d="M12 2v3M9 5h6M7 9c0-2 2-4 5-4s5 2 5 4v6c0 2-2 4-5 4s-5-2-5-4zM7 12h10M10 19v2h4v-2"/>',
+    spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M5.6 5.6l2.8 2.8M15.6 15.6l2.8 2.8M5.6 18.4l2.8-2.8M15.6 8.4l2.8-2.8"/>',
+    skate: '<path d="M6 3h5v8l6 2c2 .6 3 2 3 4H6zM4 21h16M8 21v-4M16 21v-4"/>',
+    screen: '<path d="M3 4h18v12H3zM8 20h8M12 16v4M10 8l5 2-5 2z"/>',
+    tree: '<path d="M12 2l4 6h-2l4 6h-3l3 5H6l3-5H6l4-6H8zM12 19v3"/>',
+    bell: '<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 20a2 2 0 0 0 4 0M12 3v2"/>'
+  };
+  function seasonOn() { var z = D.seasonal; return !!(z && z.items && z.items.length && (!z.showUntil || new Date().toISOString().slice(0, 10) <= z.showUntil)); }
+  function seasonCard(p) {
+    return '<div class="place season"><div class="in"><div class="shead"><span class="sic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">' + (SI[p.icon] || SI.spark) + '</svg></span><div>' +
+      '<h3>' + esc(L(p.name)) + '</h3>' + (lang !== 'ko' ? '<div class="meta">' + esc(p.nameKo) + '</div>' : '') + '</div></div>' +
+      '<p>' + L(p.desc) + '</p>' +
+      '<div class="row"><span>' + L(['언제', 'When', '期間', '时间']) + '</span><span>' + L(p.when) + '</span></div>' +
+      '<div class="row"><span>' + L(['가는 법', 'Route', '行き方', '路线']) + '</span><span>' + L(p.route) + '</span></div>' +
+      '<div class="btns"><a class="btn sm" target="_blank" rel="noopener" href="' + naverUrl(p.nameKo) + '">' + U('naver') + '</a><a class="btn sm ghost" target="_blank" rel="noopener" href="' + googleUrl(p) + '">' + U('google') + '</a></div>' +
+      '<a class="src" target="_blank" rel="noopener" href="' + p.src + '">' + L(['행사 안내 보기', 'Event info', 'イベント情報', '活动信息']) + ' ↗</a></div></div>';
+  }
+  function seasonalBlock() {
+    if (!seasonOn()) return '';
+    var z = D.seasonal;
+    return '<section class="seasonal"><span class="chip warm">❄ ' + L(['기간 한정', 'Limited time', '期間限定', '限时']) + '</span><h2>' + L(z.title) + '</h2><p class="sub">' + L(z.sub) + '</p>' +
+      z.items.map(seasonCard).join('') +
+      '<p class="note">' + L(['기간·시간은 2026-12-16에 공식 안내·보도로 확인했어요. 날씨나 현장 사정으로 바뀔 수 있으니 가기 전에 행사 안내를 한 번 더 봐 주세요. 이동 시간은 대략값이에요.', 'Dates and hours checked on 2026-12-16 from official notices and news. They can change with weather, so please check the event info before you go. Travel times are estimates.', '期間・時間は2026-12-16に公式案内・報道で確認しました。天候などで変わることがあるので、出かける前にもう一度ご確認ください。所要時間は目安です。', '日期和时间于2026-12-16根据官方公告和新闻确认，可能因天气等变动，出发前请再看一下活动信息。交通时间为估算。']) + '</p></section>';
+  }
   function footer() {
     return '<footer>© 2026 HerziStay · ' + L(['허지스테이 게스트 가이드', 'Guest guide', 'ゲストガイド', '住客指南']) + ' · <a href="#credits">' + U('photoCredits') + '</a></footer>';
   }
@@ -405,7 +438,7 @@
     var pages = [['arrive', ['체크인 안내 비밀번호 주소 오는 길', 'check-in door code address directions', 'チェックイン 暗証番号 住所 行き方', '入住 密码 地址 路线']], ['airport', ['공항 공항버스 6010 공항철도 택시', 'airport bus 6010 AREX taxi', '空港 バス 6010 空港鉄道 タクシー', '机场 巴士 6010 机场快线 出租车']], ['wifi', ['와이파이 인터넷 QR', 'wifi internet QR', 'Wi-Fi インターネット QR', 'Wi-Fi 网络 二维码']], ['house', ['보일러 난방 온수 에어컨 드라이어 주방 욕실 수건 칫솔 비품', 'boiler heating hot water A/C hair dryer kitchen bathroom towel toothbrush', 'ボイラー 暖房 お湯 エアコン ドライヤー キッチン 浴室 タオル 歯ブラシ', '锅炉 暖气 热水 空调 吹风机 厨房 浴室 毛巾 牙刷']], ['rules', ['규칙 금연 흡연 소음 신발', 'rules smoking noise shoes', 'ルール 禁煙 喫煙 騒音 靴', '规则 禁烟 吸烟 噪音 鞋']], ['waste', ['쓰레기 분리수거 음식물', 'trash garbage recycling food waste', 'ゴミ 分別 生ゴミ', '垃圾 分类 厨余']], ['checkout', ['체크아웃 퇴실 레이트', 'check-out late', 'チェックアウト レイト', '退房 延迟']], ['luggage', ['짐 보관 캐리어', 'luggage bags storage', '荷物 預かり', '行李 寄存']], ['emergency', ['비상 병원 경찰 119 약국', 'emergency hospital police 119 pharmacy', '緊急 病院 警察 119 薬局', '紧急 医院 警察 119 药店']], ['contact', ['연락 호스트 메시지', 'contact host message', '連絡 ホスト メッセージ', '联系 房东 消息']], ['area', ['편의점 마트 빨래방 세탁 약국 이마트 올리브영 다이소', 'convenience store supermarket laundry pharmacy emart olive young daiso', 'コンビニ スーパー ランドリー 洗濯 薬局', '便利店 超市 洗衣 药店']], ['food', ['맛집 식당 고기 곱창 우동 국밥', 'food restaurant bbq', 'グルメ 食堂 焼肉', '美食 餐厅 烤肉']], ['tour', ['관광 명소', 'sightseeing attractions', '観光 名所', '观光 景点']], ['faq', ['자주 묻는 질문', 'faq questions', 'よくある質問', '常见问题']]];
     var titles = { arrive: ['체크인 안내', 'Check-in', 'チェックイン案内', '入住指南'], airport: ['공항에서 오는 길', 'From the airport', '空港から', '从机场出发'], wifi: ['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'], house: ['집 사용법', 'House guide', '使い方', '使用说明'], rules: ['이용 규칙', 'House rules', '利用ルール', '入住规则'], waste: ['쓰레기', 'Trash', 'ゴミ', '垃圾'], checkout: ['체크아웃', 'Check-out', 'チェックアウト', '退房'], luggage: ['짐 보관', 'Luggage', '荷物預かり', '行李寄存'], emergency: ['비상 연락처', 'Emergency', '緊急連絡先', '紧急联系'], contact: ['호스트에게 연락', 'Contact host', 'ホストへ連絡', '联系房东'], area: ['편의시설', 'Nearby', '周辺施設', '周边设施'], food: ['맛집', 'Restaurants', 'グルメ', '美食'], tour: ['관광', 'Sightseeing', '観光', '观光'], faq: ['FAQ', 'FAQ', 'FAQ', 'FAQ'] };
     pages.forEach(function (p) { idx.push({ h: '#' + p[0], t: L(titles[p[0]]), s: p[1].join(' ') + ' ' + L(titles[p[0]]), sub: '' }); });
-    [['food', D.food], ['food/cafe', D.cafe], ['area', D.area], ['tour', D.tour]].forEach(function (g) {
+    [['food', D.food], ['food/cafe', D.cafe], ['area', D.area], ['tour', D.tour], ['tour', seasonOn() ? D.seasonal.items : []]].forEach(function (g) {
       g[1].forEach(function (p) { idx.push({ h: '#' + g[0], t: L(p.name), s: p.name.join(' ') + ' ' + p.nameKo + ' ' + (p.type || p.route || []).join(' '), sub: L(p.type || p.route) }); });
     });
     FAQ().forEach(function (q) { idx.push({ h: '#faq', t: L(q[0]), s: q[0].join(' ') + ' ' + q[1].join(' '), sub: 'FAQ' }); });
