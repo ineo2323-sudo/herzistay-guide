@@ -50,6 +50,7 @@
     image: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>',
     sos: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16.5v.5"/></svg>',
     q: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.7M12 16.5v.5"/></svg>',
+    scooter: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M9 17h6l3-6h-4M14 6h3l1 5M4 11h6l1 3"/></svg>',
     pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-6 7-12a7 7 0 0 0-14 0c0 6 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>'
   };
 
@@ -70,6 +71,8 @@
       '<h1>' + L(['허지스테이', 'HerziStay', 'HerziStay（ホジステイ）', 'HerziStay 民宿']) + '</h1>' +
       '<div class="lead">' + L(['왕십리역 도보 6분,\n방 2개 숙소 전체.', '6 min from Wangsimni Station.\nA 2-bedroom home, all yours.', '往十里駅から徒歩6分、\n2ベッドルームを貸切で。', '距往十里站步行6分钟，\n两居室整套独享。']) + '</div>' +
       '<div class="now" id="now"></div></div>' +
+      '<div class="row2 shortcuts"><a class="mini" href="#delivery"><span class="emo">🛵</span><b>' + L(['음식 배달', 'Food delivery', 'デリバリー', '点外卖']) + '</b><span>' + L(['영어로 주문 · 메뉴 찾기', 'Order in English', '英語で注文', '英文下单']) + '</span></a>' +
+      '<a class="mini" href="#taxi"><span class="emo">🚕</span><b>' + L(['택시용 주소', 'Taxi address', 'タクシー用住所', '出租车地址']) + '</b><span>' + L(['기사님께 보여 주기', 'Show the driver', '運転手に見せる', '出示给司机']) + '</span></a></div>' +
       (seasonOn() ? '<a class="feature has-ph" href="#tour">' + featPh(D.seasonal.homePhoto, D.seasonal.homeCredit) + '<span class="fin"><span class="chip">❄ ' + L(['12월 한정', 'December only', '12月限定', '12月限定']) + '</span>' +
         '<h3>' + L(['크리스마스 마켓 · 빛축제 · 스케이트장', 'Christmas markets, light shows & ice rink', 'クリスマスマーケット・光の祭り・スケート', '圣诞市集 · 灯光节 · 滑冰场']) + '</h3>' +
         '<p>' + L(['지금 서울에서 열리는 겨울 행사 ' + D.seasonal.items.length + '곳과 가는 법.', D.seasonal.items.length + ' winter events on in Seoul now, with directions.', '今ソウルで開催中の冬のイベント' + D.seasonal.items.length + 'か所と行き方。', '首尔正在举办的' + D.seasonal.items.length + '个冬季活动及交通方式。']) + '</p>' +
@@ -82,6 +85,7 @@
       '<div class="situ">' +
       situ('#arrive', I.door, ['체크인 전', 'Before check-in', 'チェックイン前', '入住前'], ['찾아오는 길 · 공항버스 · 셀프 체크인', 'Directions · airport bus · self check-in', '行き方・空港バス・セルフチェックイン', '路线 · 机场巴士 · 自助入住']) +
       situ('#hub', I.home, ['체크인 후', 'After check-in', 'チェックイン後', '入住后'], ['와이파이 · 집 사용법 · 쓰레기', 'Wi-Fi · house guide · trash', 'Wi-Fi・使い方・ゴミ', 'Wi-Fi · 房屋使用 · 垃圾']) +
+      situ('#delivery', I.scooter, ['배달시켜 먹고 싶을 때', 'Order delivery', 'デリバリーしたい時', '想点外卖'], ['코리아오더 · 셔틀 · 치즈갈비 · 낙지 · 치킨', 'KoreaOrder · Shuttle · cheese galbi · octopus · chicken', 'コリアオーダー・シャトル・チーズカルビ・タコ・チキン', 'KoreaOrder · Shuttle · 芝士排骨 · 章鱼 · 炸鸡']) +
       situ('#food', I.food, ['배고플 때', 'Hungry?', 'お腹がすいたら', '饿了吗？'], ['호스트 추천 맛집 · 카페', 'Host’s restaurants & cafés', 'ホストおすすめグルメ・カフェ', '房东推荐美食 · 咖啡']) +
       situ('#checkout', I.out, ['체크아웃', 'Check-out', 'チェックアウト', '退房'], ['오전 11시까지 · 떠나기 전 확인', 'By 11:00 · before you leave', '午前11時まで・出発前の確認', '上午11点前 · 离开前确认']) +
       '</div>' +
@@ -100,8 +104,9 @@
       '<h2>' + L(['머무는 동안', 'During your stay', '滞在中', '入住期间']) + '</h2><div class="grid3">' +
       tile('#arrive', I.door, ['체크인', 'Check-in', 'チェックイン', '入住']) + tile('#wifi', I.wifi, ['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi']) + tile('#house', I.home, ['집 사용법', 'House guide', '使い方', '使用说明']) +
       tile('#gallery', I.bed, ['객실·욕실', 'Rooms', '客室・浴室', '客房·浴室']) + tile('#rules', I.rules, ['규칙', 'Rules', 'ルール', '规则']) + tile('#waste', I.trash, ['쓰레기', 'Trash', 'ゴミ', '垃圾']) +
-      tile('#food', I.food, ['맛집', 'Food', 'グルメ', '美食']) + tile('#food/cafe', I.cafe, ['카페', 'Cafés', 'カフェ', '咖啡']) + tile('#area', I.shop, ['편의시설', 'Nearby', '周辺施設', '周边设施']) +
-      tile('#tour', I.map, ['관광', 'Sightseeing', '観光', '观光']) + tile('#checkout', I.out, ['체크아웃', 'Check-out', 'チェックアウト', '退房']) + tile('#faq', I.q, ['자주 묻는 질문', 'FAQ', 'よくある質問', '常见问题']) +
+      tile('#food', I.food, ['맛집', 'Food', 'グルメ', '美食']) + tile('#food/cafe', I.cafe, ['카페', 'Cafés', 'カフェ', '咖啡']) + tile('#delivery', I.scooter, ['배달', 'Delivery', 'デリバリー', '外卖']) +
+      tile('#area', I.shop, ['편의시설', 'Nearby', '周辺施設', '周边设施']) + tile('#tour', I.map, ['관광', 'Sightseeing', '観光', '观光']) + tile('#checkout', I.out, ['체크아웃', 'Check-out', 'チェックアウト', '退房']) + tile('#faq', I.q, ['자주 묻는 질문', 'FAQ', 'よくある質問', '常见问题']) +
+      tile('#airport', I.plane, ['공항', 'Airport', '空港', '机场']) + tile('#emergency', I.sos, ['비상 연락', 'Emergency', '緊急連絡', '紧急联系']) +
       '</div>' + footer();
   };
 
@@ -288,8 +293,37 @@
     var tabs = '<div class="tabs"><a href="#food" class="' + (cafe ? '' : 'on') + '">' + L(['맛집', 'Restaurants', 'グルメ', '餐厅']) + ' ' + D.food.length + '</a><a href="#food/cafe" class="' + (cafe ? 'on' : '') + '">' + L(['카페', 'Cafés', 'カフェ', '咖啡']) + ' ' + D.cafe.length + '</a><a href="#area">' + L(['편의시설', 'Nearby', '周辺施設', '周边设施']) + '</a></div>';
     var list = (cafe ? D.cafe : D.food).slice().sort(function (a, b) { return (b.host ? 1 : 0) - (a.host ? 1 : 0) || a.walk - b.walk; });
     return top() + head(cafe ? ['카페', 'Cafés', 'カフェ', '咖啡馆'] : ['맛집', 'Restaurants', 'グルメ', '美食'], cafe ? ['걸어서 갈 수 있는 카페', 'Cafés within walking distance', '歩いて行けるカフェ', '步行可达的咖啡馆'] : ['호스트 추천 + 평점 좋은 동네 맛집', 'Host picks + well-rated local spots', 'ホストおすすめ＋評価の高い店', '房东推荐 + 高评分本地餐厅']) + tabs +
-      '<div class="card tint" style="margin-top:16px"><span class="label" style="color:var(--accent-text)">' + L(['호스트 맛집 목록', 'Host’s list', 'ホストのリスト', '房东清单']) + '</span><p>' + L(['체크인 다음 날 아침에 보내 드리는 호스트 추천 목록이 맨 위에 있어요. 배달도 잘 되는 지역이에요.', 'The host’s list (sent the morning after check-in) is at the top. Delivery apps work well here too.', 'チェックイン翌朝にお送りするホストのリストを上に載せています。デリバリーもよく届く地域です。', '入住次日早上发送的房东推荐清单排在最前面。这里外卖也很方便。']) + '</p></div>' +
+      '<div class="card tint" style="margin-top:16px"><span class="label" style="color:var(--accent-text)">' + L(['호스트 맛집 목록', 'Host’s list', 'ホストのリスト', '房东清单']) + '</span><p>' + L(['체크인 다음 날 아침에 보내 드리는 호스트 추천 목록이 맨 위에 있어요. 배달도 잘 되는 지역이에요.', 'The host’s list (sent the morning after check-in) is at the top. Delivery apps work well here too.', 'チェックイン翌朝にお送りするホストのリストを上に載せています。デリバリーもよく届く地域です。', '入住次日早上发送的房东推荐清单排在最前面。这里外卖也很方便。']) + '</p><a class="btn sm" style="margin-top:10px" href="#delivery">🛵 ' + L(['배달 주문하기 · 메뉴별 가게', 'Order delivery · find by dish', 'デリバリー注文・メニュー別', '点外卖 · 按菜品找']) + '</a></div>' +
       list.map(placeCard).join('') + '<p class="note">' + U('hoursNote') + ' ' + U('walkNote') + '</p>' + footer();
+  };
+
+  P.delivery = function (sub) {
+    var X = D.delivery;
+    var g0 = X.groups.filter(function (g) { return g.id === sub; })[0];
+    var tabs = '<div class="tabs">' + X.groups.map(function (g) { return '<a href="#delivery/' + g.id + '" class="' + (g0 && g0.id === g.id ? 'on' : '') + '">' + g.icon + ' ' + L(g.title) + '</a>'; }).join('') + '</div>';
+    var svc = X.services.map(function (s) {
+      return '<div class="card"><span class="label" style="color:var(--accent-text)">' + L(s.tag) + '</span><h3 style="margin:4px 0 8px">' + L(s.name) + '</h3><p>' + L(s.desc) + '</p>' +
+        '<div class="kv"><span>' + L(['결제', 'Payment', '支払い', '支付']) + '</span><b>' + L(s.pay) + '</b></div>' +
+        '<a class="btn" style="margin-top:12px" target="_blank" rel="noopener" href="' + s.url + '">' + L(s.btn) + '</a></div>';
+    }).join('');
+    var memo = '도착하면 문 앞에 놓아 주세요. B02호는 1층에서 계단 한 칸 아래예요.';
+    var addr = '<h2>' + L(['주소 입력', 'Entering the address', '住所の入力', '填写地址']) + '</h2><div class="card">' +
+      '<div class="kv"><span>' + L(['도로명 주소', 'Street address', '道路名住所', '道路名地址']) + '</span><b>서울 성동구 왕십리로21길 31-10<br><span style="font-weight:400">31-10 Wangsimni-ro 21-gil, Seongdong-gu, Seoul</span></b></div>' +
+      '<div class="kv"><span>' + L(['상세 주소', 'Unit', '詳細住所', '详细地址']) + '</span><b>B02호 (B02)</b></div>' +
+      '<div class="kv"><span>' + L(['요청 사항', 'Delivery note', '要望', '备注']) + '</span><b>' + L(['아래 한국어 메모를 복사해 붙여 넣으세요', 'Copy the Korean note below into the request box', '下の韓国語メモをコピーして貼り付けてください', '复制下面的韩语备注粘贴即可']) + '<br><span style="font-weight:400">“' + memo + '”</span></b></div>' +
+      '<div class="btns"><button class="btn sm" data-copy="서울 성동구 왕십리로21길 31-10, B02호">' + U('copyAddr') + '</button><button class="btn sm ghost" data-copy="' + esc(memo) + '">' + L(['메모 복사', 'Copy note', 'メモをコピー', '复制备注']) + '</button></div></div>' +
+      '<div class="callout"><b>' + L(['비밀번호는 적지 마세요', 'Never write the door code', '暗証番号は書かないでください', '请勿填写门锁密码']) + '</b>' + L(['배달 메모에 출입 비밀번호를 남기지 마세요. 문 앞에서 받으시면 돼요.', 'Don’t put the door code in delivery notes — just collect it at the door.', '配達メモに暗証番号を書かないでください。ドアの前で受け取ってください。', '请不要在外卖备注中填写门锁密码，在门口取餐即可。']) + '</div>';
+    var picks = (g0 ? [g0] : X.groups).map(function (g) {
+      return '<h2>' + g.icon + ' ' + L(g.title) + '</h2><p class="sub">' + L(g.intro) + '</p>' + g.items.map(placeCard).join('');
+    }).join('');
+    return top() + head(['음식 배달 · 메뉴 찾기', 'Food delivery & what to eat', 'フードデリバリー・メニュー探し', '外卖 · 找美食'], ['영어로 주문하는 배달 2곳 · 치즈갈비 · 낙지볶음 · 치킨', 'Order in English · cheese galbi · spicy octopus · chicken', '英語で注文できる2社・チーズカルビ・ナクチ・チキン', '英文点外卖 · 芝士排骨 · 辣炒章鱼 · 炸鸡']) +
+      (g0 ? '' : '<h2>' + L(['주문은 이 두 곳에서', 'Order from these two', '注文はこの2か所で', '在这两个平台下单']) + '</h2><p class="sub">' + L(['한국 배달 앱(배민·쿠팡이츠)은 대부분 한국 휴대폰 번호 인증이 필요해서, 외국 손님은 아래 두 곳이 편해요. 주소를 넣으면 배달 가능한 식당이 나와요.', 'Korean apps (Baemin, Coupang Eats) usually need a Korean phone number, so these two are easier for visitors. Enter the address to see restaurants that deliver.', '韓国のアプリ（ペミン・クーパンイーツ）はたいてい韓国の電話番号認証が必要なので、こちらの2つが便利です。住所を入れると配達できる店が表示されます。', '韩国App（配民、Coupang Eats）通常需要韩国手机号验证，外国客人用下面两个更方便。输入地址即可看到可配送的餐厅。']) + '</p>' + svc + addr) +
+      '<h2 style="margin-top:28px">' + L(['먹고 싶은 메뉴로 찾기', 'Find by dish', '食べたいメニューで探す', '按菜品找']) + '</h2>' + tabs +
+      '<p class="sub" style="margin-top:12px">' + L(['걸어갈 수 있는 가게예요. 배달 여부는 가게마다 달라서, 배달 서비스에서 가게 이름으로 찾아보거나 직접 가서 드시거나 포장(테이크아웃)해 오세요.', 'All within walking distance. Delivery varies by shop — search the name in a delivery service, eat in, or get it to go.', '歩いて行ける店です。配達の可否は店によるので、デリバリーで店名を検索するか、店で食べるかテイクアウトしてください。', '都在步行范围内。是否外送因店而异，可在外卖平台搜索店名，或到店用餐、打包带走。']) + '</p>' +
+      picks + (g0 ? '<a class="btn ghost" href="#delivery">' + L(['배달 주문 방법 보기', 'How to order delivery', '配達の注文方法', '查看外卖下单方法']) + '</a>' : '') +
+      '<h2>' + L(['주문이 어려우시면', 'If ordering is tricky', '注文が難しい時は', '下单有困难时']) + '</h2><div class="card soft"><p>' + L(['메시지로 알려 주세요. 함께 방법을 찾아 드릴게요. 걸어서 1분 거리 CU 편의점에서 바로 먹을 것도 살 수 있어요.', 'Message us and we’ll help. The CU convenience store a minute away has ready-to-eat food too.', 'メッセージでお知らせください。一緒に方法を探します。徒歩1分のコンビニCUでもすぐ食べられるものが買えます。', '请给我们发消息，我们一起想办法。步行1分钟的CU便利店也能买到即食食品。']) + '</p>' +
+      '<div class="btns"><a class="btn sm" href="#contact">' + U('contactHost') + '</a><a class="btn sm ghost" href="#food">' + L(['동네 맛집 보기', 'Local restaurants', '近所のグルメ', '附近美食']) + '</a></div></div>' +
+      '<p class="note">' + L(['가게 메뉴·가격·영업시간은 카카오맵 기준(2026-12-16 확인)이라 바뀔 수 있어요. 도보 시간은 지도상 거리로 계산한 대략값이에요. 배달 서비스 정보는 각 사이트 안내 기준이에요.', 'Menus, prices and hours are from Kakao Map (checked 2026-12-16) and may change. Walking times are estimates. Delivery-service details are from each company’s site.', 'メニュー・価格・営業時間はカカオマップ基準（2026-12-16確認）で変わる場合があります。徒歩時間は目安です。', '菜单、价格、营业时间以Kakao地图为准（2026-12-16确认），可能变动。步行时间为估算。']) + '</p>' + footer();
   };
 
   P.area = function () {
@@ -317,6 +351,7 @@
       '<div class="guide-grid">' +
       gcard('#food', I.food, ['맛집', 'Restaurants', 'グルメ', '美食'], [D.food.length + '곳 · 호스트 추천', D.food.length + ' places · host picks', D.food.length + '軒・ホストおすすめ', D.food.length + '家 · 房东推荐']) +
       gcard('#food/cafe', I.cafe, ['카페', 'Cafés', 'カフェ', '咖啡'], [D.cafe.length + '곳 · 도보권', D.cafe.length + ' cafés nearby', D.cafe.length + '軒・徒歩圏', D.cafe.length + '家 · 步行可达']) +
+      gcard('#delivery', I.scooter, ['음식 배달', 'Food delivery', 'デリバリー', '外卖'], ['영어 주문 · 메뉴별 가게', 'Order in English · by dish', '英語で注文・メニュー別', '英文下单 · 按菜品']) +
       gcard('#tour', I.map, ['관광', 'Sightseeing', '観光', '观光'], [D.tour.length + '곳 · 가는 법', D.tour.length + ' places · directions', D.tour.length + 'か所・行き方', D.tour.length + '处 · 交通方式']) +
       gcard('#area', I.shop, ['편의시설', 'Nearby', '周辺施設', '周边设施'], ['편의점 · 빨래방 · 약국', 'Stores · laundry · pharmacy', 'コンビニ・ランドリー・薬局', '便利店 · 洗衣 · 药店']) +
       '</div>' + footer();
@@ -335,6 +370,7 @@
       gcard('#rules', I.rules, ['이용 규칙', 'House rules', '利用ルール', '入住规则'], ['금연 · 밤 8시 이후 정숙', 'No smoking · quiet after 8 PM', '禁煙・夜8時以降は静かに', '禁烟 · 晚8点后保持安静']) +
       gcard('#waste', I.trash, ['쓰레기', 'Trash', 'ゴミ', '垃圾'], ['흰 봉투 · 음식물 통', 'White bag · food bin', '白い袋・生ゴミ容器', '白色袋 · 厨余桶']) +
       gcard('#food', I.food, ['맛집 · 카페', 'Food & cafés', 'グルメ・カフェ', '美食 · 咖啡'], ['호스트 추천', 'Host picks', 'ホストおすすめ', '房东推荐']) +
+      gcard('#delivery', I.scooter, ['음식 배달', 'Food delivery', 'デリバリー', '外卖'], ['영어로 주문하기', 'Order in English', '英語で注文', '英文下单']) +
       gcard('#area', I.shop, ['편의시설', 'Nearby', '周辺施設', '周边设施'], ['편의점 · 빨래방 · 약국', 'Stores · laundry · pharmacy', 'コンビニ・ランドリー・薬局', '便利店 · 洗衣 · 药店']) +
       gcard('#tour', I.map, ['관광', 'Sightseeing', '観光', '观光'], ['14곳 · 가는 법', '14 places', '14か所', '14处']) +
       '</div><h2>' + L(['떠나실 때 · 도움이 필요할 때', 'Leaving · need help', '出発時・困った時', '离开时 · 需要帮助时']) + '</h2><div class="guide-grid">' +
@@ -357,7 +393,7 @@
   P.search = function () {
     return top() + '<h1 class="page">' + U('searchPh') + '</h1><input class="search-box" id="q" type="search" placeholder="' + esc(U('searchPh')) + '" autocomplete="off">' +
       '<div id="res"><p class="label" style="margin-top:18px">' + U('popular') + '</p><div class="pills">' +
-      [['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'], ['체크인', 'Check-in', 'チェックイン', '入住'], ['체크아웃', 'Check-out', 'チェックアウト', '退房'], ['쓰레기', 'Trash', 'ゴミ', '垃圾'], ['빨래방', 'Laundry', 'ランドリー', '洗衣'], ['공항버스', 'Airport', '空港', '机场'], ['곱창', 'Gopchang', 'ホルモン', '烤肠'], ['약국', 'Pharmacy', '薬局', '药店']]
+      [['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'], ['체크인', 'Check-in', 'チェックイン', '入住'], ['체크아웃', 'Check-out', 'チェックアウト', '退房'], ['쓰레기', 'Trash', 'ゴミ', '垃圾'], ['빨래방', 'Laundry', 'ランドリー', '洗衣'], ['공항버스', 'Airport', '空港', '机场'], ['배달', 'Delivery', 'デリバリー', '外卖'], ['곱창', 'Gopchang', 'ホルモン', '烤肠'], ['약국', 'Pharmacy', '薬局', '药店']]
         .map(function (w) { return '<button data-q="' + esc(L(w)) + '">' + L(w) + '</button>'; }).join('') + '</div></div>';
   };
 
@@ -393,6 +429,7 @@
       '<h3>' + esc(L(p.name)) + '</h3>' + (lang !== 'ko' ? '<div class="meta">' + esc(p.nameKo) + '</div>' : '') +
       '<div class="meta">' + L(p.type) + (p.rating ? ' · ★ ' + p.rating : '') + '</div>' +
       '<p>' + L(p.desc) + '</p>' +
+      (p.menu ? '<div class="row"><span>' + L(['메뉴', 'Menu', 'メニュー', '菜单']) + '</span><span>' + L(p.menu) + '</span></div>' : '') +
       '<div class="row"><span>' + U('hours') + '</span><span>' + L(p.hours) + '</span></div>' +
       (p.tel ? '<div class="row"><span>' + U('phone') + '</span><span><a href="tel:' + p.tel.replace(/[^0-9+]/g, '') + '" style="color:var(--accent-text);font-weight:700">' + p.tel + '</a></span></div>' : '') +
       '<div class="btns' + (p.tel ? ' three' : '') + '">' + (p.tel ? '<a class="btn sm" href="tel:' + p.tel.replace(/[^0-9+]/g, '') + '">' + U('call') + '</a>' : '') + '<a class="btn sm' + (p.tel ? ' ghost' : '') + '" target="_blank" rel="noopener" href="' + naverUrl(p.nameKo) + '">' + U('naver') + '</a><a class="btn sm ghost" target="_blank" rel="noopener" href="' + googleUrl(p) + '">' + U('google') + '</a></div></div></div>';
@@ -438,10 +475,10 @@
   /* ---------- search ---------- */
   function searchIndex() {
     var idx = [];
-    var pages = [['arrive', ['체크인 안내 비밀번호 주소 오는 길', 'check-in door code address directions', 'チェックイン 暗証番号 住所 行き方', '入住 密码 地址 路线']], ['airport', ['공항 공항버스 6010 공항철도 택시', 'airport bus 6010 AREX taxi', '空港 バス 6010 空港鉄道 タクシー', '机场 巴士 6010 机场快线 出租车']], ['wifi', ['와이파이 인터넷 QR', 'wifi internet QR', 'Wi-Fi インターネット QR', 'Wi-Fi 网络 二维码']], ['house', ['보일러 난방 온수 에어컨 드라이어 주방 욕실 수건 칫솔 비품', 'boiler heating hot water A/C hair dryer kitchen bathroom towel toothbrush', 'ボイラー 暖房 お湯 エアコン ドライヤー キッチン 浴室 タオル 歯ブラシ', '锅炉 暖气 热水 空调 吹风机 厨房 浴室 毛巾 牙刷']], ['rules', ['규칙 금연 흡연 소음 신발', 'rules smoking noise shoes', 'ルール 禁煙 喫煙 騒音 靴', '规则 禁烟 吸烟 噪音 鞋']], ['waste', ['쓰레기 분리수거 음식물', 'trash garbage recycling food waste', 'ゴミ 分別 生ゴミ', '垃圾 分类 厨余']], ['checkout', ['체크아웃 퇴실 레이트', 'check-out late', 'チェックアウト レイト', '退房 延迟']], ['luggage', ['짐 보관 캐리어', 'luggage bags storage', '荷物 預かり', '行李 寄存']], ['emergency', ['비상 병원 경찰 119 약국', 'emergency hospital police 119 pharmacy', '緊急 病院 警察 119 薬局', '紧急 医院 警察 119 药店']], ['contact', ['연락 호스트 메시지', 'contact host message', '連絡 ホスト メッセージ', '联系 房东 消息']], ['area', ['편의점 마트 빨래방 세탁 약국 이마트 올리브영 다이소', 'convenience store supermarket laundry pharmacy emart olive young daiso', 'コンビニ スーパー ランドリー 洗濯 薬局', '便利店 超市 洗衣 药店']], ['food', ['맛집 식당 고기 곱창 우동 국밥', 'food restaurant bbq', 'グルメ 食堂 焼肉', '美食 餐厅 烤肉']], ['tour', ['관광 명소', 'sightseeing attractions', '観光 名所', '观光 景点']], ['faq', ['자주 묻는 질문', 'faq questions', 'よくある質問', '常见问题']]];
-    var titles = { arrive: ['체크인 안내', 'Check-in', 'チェックイン案内', '入住指南'], airport: ['공항에서 오는 길', 'From the airport', '空港から', '从机场出发'], wifi: ['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'], house: ['집 사용법', 'House guide', '使い方', '使用说明'], rules: ['이용 규칙', 'House rules', '利用ルール', '入住规则'], waste: ['쓰레기', 'Trash', 'ゴミ', '垃圾'], checkout: ['체크아웃', 'Check-out', 'チェックアウト', '退房'], luggage: ['짐 보관', 'Luggage', '荷物預かり', '行李寄存'], emergency: ['비상 연락처', 'Emergency', '緊急連絡先', '紧急联系'], contact: ['호스트에게 연락', 'Contact host', 'ホストへ連絡', '联系房东'], area: ['편의시설', 'Nearby', '周辺施設', '周边设施'], food: ['맛집', 'Restaurants', 'グルメ', '美食'], tour: ['관광', 'Sightseeing', '観光', '观光'], faq: ['FAQ', 'FAQ', 'FAQ', 'FAQ'] };
+    var pages = [['arrive', ['체크인 안내 비밀번호 주소 오는 길', 'check-in door code address directions', 'チェックイン 暗証番号 住所 行き方', '入住 密码 地址 路线']], ['airport', ['공항 공항버스 6010 공항철도 택시', 'airport bus 6010 AREX taxi', '空港 バス 6010 空港鉄道 タクシー', '机场 巴士 6010 机场快线 出租车']], ['wifi', ['와이파이 인터넷 QR', 'wifi internet QR', 'Wi-Fi インターネット QR', 'Wi-Fi 网络 二维码']], ['house', ['보일러 난방 온수 에어컨 드라이어 주방 욕실 수건 칫솔 비품', 'boiler heating hot water A/C hair dryer kitchen bathroom towel toothbrush', 'ボイラー 暖房 お湯 エアコン ドライヤー キッチン 浴室 タオル 歯ブラシ', '锅炉 暖气 热水 空调 吹风机 厨房 浴室 毛巾 牙刷']], ['rules', ['규칙 금연 흡연 소음 신발', 'rules smoking noise shoes', 'ルール 禁煙 喫煙 騒音 靴', '规则 禁烟 吸烟 噪音 鞋']], ['waste', ['쓰레기 분리수거 음식물', 'trash garbage recycling food waste', 'ゴミ 分別 生ゴミ', '垃圾 分类 厨余']], ['checkout', ['체크아웃 퇴실 레이트', 'check-out late', 'チェックアウト レイト', '退房 延迟']], ['luggage', ['짐 보관 캐리어', 'luggage bags storage', '荷物 預かり', '行李 寄存']], ['emergency', ['비상 병원 경찰 119 약국', 'emergency hospital police 119 pharmacy', '緊急 病院 警察 119 薬局', '紧急 医院 警察 119 药店']], ['contact', ['연락 호스트 메시지', 'contact host message', '連絡 ホスト メッセージ', '联系 房东 消息']], ['area', ['편의점 마트 빨래방 세탁 약국 이마트 올리브영 다이소', 'convenience store supermarket laundry pharmacy emart olive young daiso', 'コンビニ スーパー ランドリー 洗濯 薬局', '便利店 超市 洗衣 药店']], ['delivery', ['배달 배민 쿠팡이츠 코리아오더 셔틀 치즈갈비 치즈닭갈비 등갈비 낙지 낙지볶음 쭈꾸미 치킨 통닭 야식', 'delivery order food koreaorder shuttle cheese galbi dakgalbi ribs octopus nakji chicken late night', 'デリバリー 出前 チーズカルビ タッカルビ タコ ナクチ チキン 夜食', '外卖 送餐 芝士排骨 辣炒鸡排 章鱼 炸鸡 夜宵']], ['food', ['맛집 식당 고기 곱창 우동 국밥', 'food restaurant bbq', 'グルメ 食堂 焼肉', '美食 餐厅 烤肉']], ['tour', ['관광 명소', 'sightseeing attractions', '観光 名所', '观光 景点']], ['faq', ['자주 묻는 질문', 'faq questions', 'よくある質問', '常见问题']]];
+    var titles = { arrive: ['체크인 안내', 'Check-in', 'チェックイン案内', '入住指南'], airport: ['공항에서 오는 길', 'From the airport', '空港から', '从机场出发'], wifi: ['와이파이', 'Wi-Fi', 'Wi-Fi', 'Wi-Fi'], house: ['집 사용법', 'House guide', '使い方', '使用说明'], rules: ['이용 규칙', 'House rules', '利用ルール', '入住规则'], waste: ['쓰레기', 'Trash', 'ゴミ', '垃圾'], checkout: ['체크아웃', 'Check-out', 'チェックアウト', '退房'], luggage: ['짐 보관', 'Luggage', '荷物預かり', '行李寄存'], emergency: ['비상 연락처', 'Emergency', '緊急連絡先', '紧急联系'], contact: ['호스트에게 연락', 'Contact host', 'ホストへ連絡', '联系房东'], area: ['편의시설', 'Nearby', '周辺施設', '周边设施'], food: ['맛집', 'Restaurants', 'グルメ', '美食'], delivery: ['음식 배달', 'Food delivery', 'デリバリー', '外卖'], tour: ['관광', 'Sightseeing', '観光', '观光'], faq: ['FAQ', 'FAQ', 'FAQ', 'FAQ'] };
     pages.forEach(function (p) { idx.push({ h: '#' + p[0], t: L(titles[p[0]]), s: p[1].join(' ') + ' ' + L(titles[p[0]]), sub: '' }); });
-    [['food', D.food], ['food/cafe', D.cafe], ['area', D.area], ['tour', D.tour], ['tour', seasonOn() ? D.seasonal.items : []]].forEach(function (g) {
+    [['food', D.food], ['food/cafe', D.cafe], ['area', D.area], ['tour', D.tour], ['tour', seasonOn() ? D.seasonal.items : []]].concat(D.delivery.groups.map(function (g) { return ['delivery/' + g.id, g.items]; })).forEach(function (g) {
       g[1].forEach(function (p) { idx.push({ h: '#' + g[0], t: L(p.name), s: p.name.join(' ') + ' ' + p.nameKo + ' ' + (p.type || p.route || []).join(' '), sub: L(p.type || p.route) }); });
     });
     FAQ().forEach(function (q) { idx.push({ h: '#faq', t: L(q[0]), s: q[0].join(' ') + ' ' + q[1].join(' '), sub: 'FAQ' }); });
@@ -461,7 +498,7 @@
     var page = P[h[0]] ? h[0] : 'home';
     return { page: page, sub: h[1] };
   }
-  var NAV = { home: 'home', hub: 'home', arrive: 'home', airport: 'home', taxi: 'home', luggage: 'home', wifi: 'home', house: 'home', gallery: 'home', rules: 'home', waste: 'home', checkout: 'home', contact: 'home', emergency: 'home', around: 'around', food: 'around', area: 'around', tour: 'around', guide: 'guide', faq: 'faq' };
+  var NAV = { home: 'home', hub: 'home', arrive: 'home', airport: 'home', taxi: 'home', luggage: 'home', wifi: 'home', house: 'home', gallery: 'home', rules: 'home', waste: 'home', checkout: 'home', contact: 'home', emergency: 'home', around: 'around', food: 'around', delivery: 'around', area: 'around', tour: 'around', guide: 'guide', faq: 'faq' };
   function nav(r) {
     var cur = NAV[r] || '';
     function a(h, k, key) { return '<a href="' + h + '" class="' + (cur === key ? 'on' : '') + '">' + U(k) + '</a>'; }
